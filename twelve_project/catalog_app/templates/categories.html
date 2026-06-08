@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лиственница | Категории</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e6e6e6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        header {
+            background: #fff;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 18px;
+            color: #a36a32;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            align-items: center;
+        }
+        .nav a {
+            color: #222;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            background: #f5f5f5;
+            padding: 30px 0;
+            flex: 1;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .category-item {
+            background: #fff;
+            padding: 20px;
+            width: 180px;
+            font-size: 14px;
+        }
+        footer {
+            background: #fff;
+            padding: 15px 0;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="logo">Лиственница</div>
+        <div class="nav">
+            <a href="/main/">Главная</a>
+            <a href="/about_company/">О компании</a>
+            <a href="/products/">Товары</a>
+            <a href="/basket/">Корзина</a>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <h1>Категории товаров</h1>
+        <div class="categories">
+            <div class="category-item">Пиломатериалы</div>
+            <div class="category-item">Террасная доска</div>
+            <div class="category-item">Брус и брусок</div>
+            <div class="category-item">Погонажные изделия</div>
+            <div class="category-item">Имитация бруса</div>
+            <div class="category-item">Блок-хаус</div>
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="container">Лиственница. Доставка по региону.</div>
+</footer>
+</body>
+</html>
