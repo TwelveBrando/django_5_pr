@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+        <h1>Поставщики</h1>
+        <div class="page-links">
+            <a href="{% url 'provider_create' %}">Добавить поставщика</a>
+        </div>
+        <ul>
+            {% for provider in provider_list %}
+            <li>
+                <a class="item-link" href="{% url 'provider_detail' provider.pk %}">
+                    {% if provider.photo_logo %}
+                    <img class="item-photo" src="{{ provider.photo_logo.url }}" alt="{{ provider.name }}">
+                    {% else %}
+                    <div class="item-photo"></div>
+                    {% endif %}
+                    <span class="item-name">{{ provider.name }}</span>
+                </a>
+                <span>Рейтинг: {{ provider.rating }}</span>
+                <span class="item-actions">
+                    <a href="{% url 'provider_detail' provider.pk %}">Подробнее</a>
+                    <a href="{% url 'provider_update' provider.pk %}">Редактировать</a>
+                    <a href="{% url 'provider_delete' provider.pk %}">Удалить</a>
+                </span>
+            </li>
+            {% empty %}
+            <li>Поставщики пока не добавлены. <a href="{% url 'provider_create' %}">Добавить первого поставщика</a></li>
+            {% endfor %}
+        </ul>
+</div>
+{% endblock content %}

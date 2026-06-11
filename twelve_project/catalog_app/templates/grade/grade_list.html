@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>Сорта пиломатериалов</h1>
+        <div class="page-links">
+            <a href="{% url 'grade_create' %}">Добавить сорт</a>
+        </div>
+        <ul>
+            {% for grade in grade_list %}
+            <li>
+                <a class="item-link" href="{% url 'grade_detail' grade.pk %}">
+                    {% if grade.photo_example %}
+                    <img class="item-photo" src="{{ grade.photo_example.url }}" alt="{{ grade.grade_name }}">
+                    {% else %}
+                    <div class="item-photo"></div>
+                    {% endif %}
+                    <span class="item-name">{{ grade.grade_name }}</span>
+                </a>
+                <span>Коэффициент: {{ grade.price_coefficient }}</span>
+                <span class="item-actions">
+                    <a href="{% url 'grade_detail' grade.pk %}">Подробнее</a>
+                    <a href="{% url 'grade_update' grade.pk %}">Редактировать</a>
+                    <a href="{% url 'grade_delete' grade.pk %}">Удалить</a>
+                </span>
+            </li>
+            {% empty %}
+            <li>Сорта пока не добавлены. <a href="{% url 'grade_create' %}">Добавить первый сорт</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock content %}

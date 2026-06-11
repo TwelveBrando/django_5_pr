@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>{{ grade.grade_name }}</h1>
+        <p>{{ grade.description }}</p>
+        <p>Коэффициент цены: {{ grade.price_coefficient }}</p>
+        {% if grade.photo_example %}
+        <img class="detail-photo" src="{{ grade.photo_example.url }}" alt="{{ grade.grade_name }}">
+        {% endif %}
+        <p>
+            <a class="back-link" href="{% url 'grade_update' grade.pk %}">Редактировать</a>
+            <a class="back-link" href="{% url 'grade_delete' grade.pk %}">Удалить</a>
+        </p>
+        <p><a class="back-link" href="{% url 'grade_list' %}">Вернуться к списку сортов</a></p>
+    </div>
+{% endblock content %}
+    

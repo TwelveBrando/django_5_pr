@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>Категории товаров</h1>
+        <div class="page-links">
+            <a href="{% url 'products' %}">Назад к товарам</a>
+            <a href="{% url 'category_create' %}">Добавить категорию</a>
+        </div>
+        <div class="categories">
+            {% for category in category_list %}
+            <div class="category-item">
+                <a class="category-link" href="{% url 'category_detail' category.pk %}">
+                    {% if category.photo %}
+                    <img class="category-photo" src="{{ category.photo.url }}" alt="{{ category.name }}">
+                    {% else %}
+                    <div class="category-photo"></div>
+                    {% endif %}
+                    <div class="category-name">{{ category.name }}</div>
+                </a>
+                <div class="category-actions">
+                    <a href="{% url 'category_detail' category.pk %}">Подробнее</a>
+                    <a href="{% url 'category_update' category.pk %}">Редактировать</a>
+                    <a href="{% url 'category_delete' category.pk %}">Удалить</a>
+                </div>
+            </div>
+            {% empty %}
+            <p>Категории пока не добавлены. <a href="{% url 'category_create' %}">Добавить первую категорию</a></p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock content %}

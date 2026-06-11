@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>Стандартные размеры</h1>
+        <div class="page-links">
+            <a href="{% url 'size_create' %}">Добавить размер</a>
+        </div>
+        <ul>
+            {% for size in size_list %}
+            <li>
+                <a href="{% url 'size_detail' size.pk %}">{{ size.name_repr }}</a>
+                - {{ size.width }}x{{ size.thickness }} мм
+                {% if size.is_beam %}(брус){% endif %}
+                <span class="item-actions">
+                    <a href="{% url 'size_detail' size.pk %}">Подробнее</a>
+                    <a href="{% url 'size_update' size.pk %}">Редактировать</a>
+                    <a href="{% url 'size_delete' size.pk %}">Удалить</a>
+                </span>
+            </li>
+            {% empty %}
+            <li>Размеры пока не добавлены. <a href="{% url 'size_create' %}">Добавить первый размер</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock content %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+        {% if category.photo %}
+        <img class="detail-photo" src="{{ category.photo.url }}" alt="{{ category.name }}">
+        {% endif %}
+        <div class="actions">
+            <a href="{% url 'category_update' category.pk %}">Редактировать</a>
+            <a href="{% url 'category_delete' category.pk %}">Удалить</a>
+        </div>
+        <p><a class="back-link" href="{% url 'categories' %}">Вернуться к списку категорий</a></p>
+        <p><a class="back-link" href="{% url 'products' %}">Вернуться к товарам</a></p>
+    </div>
+{% endblock content %}

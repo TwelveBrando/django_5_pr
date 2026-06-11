@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>{{ provider.name }}</h1>
+        <p>Контактное лицо: {{ provider.contact_person }}</p>
+        <p>Телефон: {{ provider.phone }}</p>
+        <p>Email: {{ provider.email }}</p>
+        <p>Адрес: {{ provider.address }}</p>
+        <p>ИНН: {{ provider.inn }}</p>
+        <p>Рейтинг: {{ provider.rating }}</p>
+        {% if provider.photo_logo %}
+        <img class="detail-photo" src="{{ provider.photo_logo.url }}" alt="{{ provider.name }}">
+        {% endif %}
+        <p>
+            <a class="back-link" href="{% url 'provider_update' provider.pk %}">Редактировать</a>
+            <a class="back-link" href="{% url 'provider_delete' provider.pk %}">Удалить</a>
+        </p>
+        <p><a class="back-link" href="{% url 'provider_list' %}">Вернуться к списку поставщиков</a></p>
+    </div>
+{% endblock content %}

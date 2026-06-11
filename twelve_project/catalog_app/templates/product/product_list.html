@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>Все товары</h1>
+        <div class="page-links">
+            <a href="{% url 'products' %}">Назад к товарам</a>
+            <a href="{% url 'product_create' %}">Добавить товар</a>
+        </div>
+        <div class="products">
+            {% for product in product_list %}
+            <div class="card">
+                <a class="card-link" href="{% url 'product_detail' product.pk %}">
+                    {% if product.category.photo %}
+                    <img class="card-image" src="{{ product.category.photo.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div class="card-image"></div>
+                    {% endif %}
+                    <div class="card-title">{{ product.name }}</div>
+                    <div class="card-size">Категория: {{ product.category }}</div>
+                    <div class="card-size">Ед. изм.: {{ product.get_unit_display }}</div>
+                    <div class="card-size">Доступность: {% if product.is_active %}Да{% else %}Нет{% endif %}</div>
+                </a>
+                <div class="card-actions">
+                    <a href="{% url 'product_detail' product.pk %}">Подробнее</a>
+                    <a href="{% url 'product_update' product.pk %}">Редактировать</a>
+                    <a href="{% url 'product_delete' product.pk %}">Удалить</a>
+                </div>
+            </div>
+            {% empty %}
+            <p>Товары пока не добавлены. <a href="{% url 'product_create' %}">Добавить первый товар</a></p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock content %}
+
+   
+
+

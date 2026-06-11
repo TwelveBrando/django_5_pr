@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="container">
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p>Единица измерения: {{ product.get_unit_display }}</p>
+        <p>Доступность: {% if product.is_active %}Да{% else %}Нет{% endif %}</p>
+        <p>Категория: <a href="{% url 'category_detail' product.category.pk %}">{{ product.category }}</a></p>
+        {% if product.category.photo %}
+        <img class="detail-photo" src="{{ product.category.photo.url }}" alt="{{ product.name }}">
+        {% endif %}
+        <div class="actions">
+            <a href="{% url 'product_update' product.pk %}">Редактировать</a>
+            <a href="{% url 'product_delete' product.pk %}">Удалить</a>
+        </div>
+        <p><a class="back-link" href="{% url 'all_products' %}">Вернуться к списку товаров</a></p>
+        <p><a class="back-link" href="{% url 'products' %}">Вернуться к каталогу</a></p>
+    </div>
+
+{% endblock content %}
