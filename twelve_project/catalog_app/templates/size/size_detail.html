@@ -7,8 +7,12 @@
         <p>Толщина: {{ size.thickness }} мм</p>
         <p>Является брусом: {% if size.is_beam %}Да{% else %}Нет{% endif %}</p>
         <p>
+            {% if perms.catalog_app.change_lumberstandartsize %}
             <a class="back-link" href="{% url 'size_update' size.pk %}">Редактировать</a>
+            {% endif %}
+            {% if perms.catalog_app.delete_lumberstandartsize %}
             <a class="back-link" href="{% url 'size_delete' size.pk %}">Удалить</a>
+            {% endif %}
         </p>
         <p><a class="back-link" href="{% url 'size_list' %}">Вернуться к списку размеров</a></p>
     </div>

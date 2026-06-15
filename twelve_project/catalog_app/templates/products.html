@@ -6,7 +6,9 @@
         <div class="page-links">
             <a href="{% url 'categories' %}">Категории</a>
             <a href="{% url 'all_products' %}">Все товары</a>
+            {% if perms.catalog_app.add_product %}
             <a href="{% url 'product_create' %}">Добавить товар</a>
+            {% endif %}
         </div>
         <div class="products">
             {% for product in product_list %}
@@ -23,12 +25,20 @@
                 </a>
                 <div class="card-actions">
                     <a href="{% url 'product_detail' product.pk %}">Подробнее</a>
+                    {% if perms.catalog_app.change_product %}
                     <a href="{% url 'product_update' product.pk %}">Редактировать</a>
+                    {% endif %}
+                    {% if perms.catalog_app.delete_product %}
                     <a href="{% url 'product_delete' product.pk %}">Удалить</a>
+                    {% endif %}
                 </div>
             </div>
             {% empty %}
-            <p>Товары пока не добавлены. <a href="{% url 'product_create' %}">Добавить первый товар</a></p>
+            <p>Товары пока не добавлены.
+            {% if perms.catalog_app.add_product %}
+            <a href="{% url 'product_create' %}">Добавить первый товар</a>
+            {% endif %}
+            </p>
             {% endfor %}
         </div>
     </div>

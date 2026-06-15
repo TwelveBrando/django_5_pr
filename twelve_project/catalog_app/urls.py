@@ -8,12 +8,6 @@ urlpatterns = [
     path('products/', ProductCatalogView.as_view(), name='products'),
     path('basket/', basket, name='basket'),
     path('main/', main, name='main'),
-    
-    # path("clothes/", ClothesListView.as_view(), name="clothes_list"),
-    # path("clothes/<int:pk>/", ClothesDetailView.as_view(), name='clothes_detail'),
-    # path("clothes/create/", ClothesCreateView.as_view(), name='clothes_create'),
-    # path("clothes/<int:pk>/update", ClothesUpdateView.as_view(), name='clothes_update'),
-    # path("clothes/<int:pk>/delete", ClothesDeleteView.as_view(), name='clothes_delete'),
 
     path('categories/', CategoryListView.as_view(), name='categories'),
     path('categories/create/', CategoryCreateView.as_view(), name='category_create'),
@@ -45,5 +39,7 @@ urlpatterns = [
     path('sizes/<int:pk>/update/', SizeUpdateView.as_view(), name='size_update'),
     path('sizes/<int:pk>/delete/', SizeDeleteView.as_view(), name='size_delete'),
 
-
+    path('login/', login_user, name='login_page'),
+    path('registration/', registration_user, name='registration_page'),
+    path('logout/', logout_user, name='logout_page'),
 ]

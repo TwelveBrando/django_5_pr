@@ -3,6 +3,11 @@ from django.views.generic import ListView, DetailView, CreateView, DeleteView, U
 from .models import *
 from django.urls import reverse_lazy
 from .forms import *
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required, permission_required
+from django.utils.decorators import method_decorator
+from django.shortcuts import redirect
+
 
 # Create your views here.
 
@@ -30,33 +35,6 @@ def main(request):
 def products(request):
     return render(request, "products.html")
 
-# class ClothesListView(ListView):
-#     model = Tree
-#     template_name = 'clothes/clothes_list.html'
-#     context_object_name = 'clothes_list'
-
-# class ClothesDetailView(DetailView):
-#     model = Tree
-#     template_name = 'clothes/clothes_detail.html'
-#     context_object_name = 'clothes'
-
-# class ClothesCreateView(CreateView):
-#     model = Tree
-#     form_class = ClothesForm
-#     template_name = 'clothes/clothes_form.html'
-#     success_url = reverse_lazy('clothes_list')
-
-# class ClothesUpdateView(UpdateView):
-#     model = Tree
-#     form_class = ClothesForm
-#     template_name = 'clothes/clothes_form.html'
-#     success_url = reverse_lazy('clothes_list')
-
-# class ClothesDeleteView(DeleteView):
-#     model = Tree
-#     template_name = 'clothes/clothes_confirm_delete.html'
-#     success_url = reverse_lazy('clothes_list')
-
 class CategoryListView(ListView):
     model = Category
     template_name = 'category/category_list.html'
@@ -67,18 +45,21 @@ class CategoryDetailView(DetailView):
     template_name = 'category/category_detail.html'
     context_object_name = 'category'
 
+@method_decorator(permission_required('catalog_app.add_category'), name='dispatch')
 class CategoryCreateView(CreateView):
     model = Category
     form_class = CategoryForm
     template_name = 'category/category_form.html'
     success_url = reverse_lazy('categories')
 
+@method_decorator(permission_required('catalog_app.change_category'), name='dispatch')
 class CategoryUpdateView(UpdateView):
     model = Category
     form_class = CategoryForm
     template_name = 'category/category_form.html'
     success_url = reverse_lazy('categories')
 
+@method_decorator(permission_required('catalog_app.delete_category'), name='dispatch')
 class CategoryDeleteView(DeleteView):
     model = Category
     template_name = 'category/category_confirm_delete.html'
@@ -100,18 +81,21 @@ class ProductDetailView(DetailView):
     template_name = 'product/product_detail.html'
     context_object_name = 'product'
 
+@method_decorator(permission_required('catalog_app.add_product'), name='dispatch')
 class ProductCreateView(CreateView):
     model = Product
     form_class = ProductForm
     template_name = 'product/product_form.html'
     success_url = reverse_lazy('all_products')
 
+@method_decorator(permission_required('catalog_app.change_product'), name='dispatch')
 class ProductUpdateView(UpdateView):
     model = Product
     form_class = ProductForm
     template_name = 'product/product_form.html'
     success_url = reverse_lazy('all_products')
 
+@method_decorator(permission_required('catalog_app.delete_product'), name='dispatch')
 class ProductDeleteView(DeleteView):
     model = Product
     template_name = 'product/product_confirm_delete.html'
@@ -128,18 +112,21 @@ class GradeDetailView(DetailView):
     template_name = 'grade/grade_detail.html'
     context_object_name = 'grade'
 
+@method_decorator(permission_required('catalog_app.add_gradedefinition'), name='dispatch')
 class GradeCreateView(CreateView):
     model = GradeDefinition
     form_class = GradeDefinitionForm
     template_name = 'grade/grade_form.html'
     success_url = reverse_lazy('grade_list')
 
+@method_decorator(permission_required('catalog_app.change_gradedefinition'), name='dispatch')
 class GradeUpdateView(UpdateView):
     model = GradeDefinition
     form_class = GradeDefinitionForm
     template_name = 'grade/grade_form.html'
     success_url = reverse_lazy('grade_list')
 
+@method_decorator(permission_required('catalog_app.delete_gradedefinition'), name='dispatch')
 class GradeDeleteView(DeleteView):
     model = GradeDefinition
     template_name = 'grade/grade_confirm_delete.html'
@@ -156,18 +143,21 @@ class ProviderDetailView(DetailView):
     template_name = 'provider/provider_detail.html'
     context_object_name = 'provider'
 
+@method_decorator(permission_required('catalog_app.add_provider'), name='dispatch')
 class ProviderCreateView(CreateView):
     model = Provider
     form_class = ProviderForm
     template_name = 'provider/provider_form.html'
     success_url = reverse_lazy('provider_list')
 
+@method_decorator(permission_required('catalog_app.change_provider'), name='dispatch')
 class ProviderUpdateView(UpdateView):
     model = Provider
     form_class = ProviderForm
     template_name = 'provider/provider_form.html'
     success_url = reverse_lazy('provider_list')
 
+@method_decorator(permission_required('catalog_app.delete_provider'), name='dispatch')
 class ProviderDeleteView(DeleteView):
     model = Provider
     template_name = 'provider/provider_confirm_delete.html'
@@ -184,20 +174,57 @@ class SizeDetailView(DetailView):
     template_name = 'size/size_detail.html'
     context_object_name = 'size'
 
+@method_decorator(permission_required('catalog_app.add_lumberstandartsize'), name='dispatch')
 class SizeCreateView(CreateView):
     model = LumberStandartSize
     form_class = LumberStandartSizeForm
     template_name = 'size/size_form.html'
     success_url = reverse_lazy('size_list')
 
+@method_decorator(permission_required('catalog_app.change_lumberstandartsize'), name='dispatch')
 class SizeUpdateView(UpdateView):
     model = LumberStandartSize
     form_class = LumberStandartSizeForm
     template_name = 'size/size_form.html'
     success_url = reverse_lazy('size_list')
 
+@method_decorator(permission_required('catalog_app.delete_lumberstandartsize'), name='dispatch')
 class SizeDeleteView(DeleteView):
     model = LumberStandartSize
     template_name = 'size/size_confirm_delete.html'
     context_object_name = 'size'
     success_url = reverse_lazy('size_list')
+
+def login_user(request):
+    if request.method =='POST':
+        form = LoginForm(data=request.POST)
+        if form.is_valid():
+            login(request, form.get_user())
+            if request.GET.get('next'):
+                return redirect(request.GET.get('next'))
+            return redirect('main')
+    else:
+        form = LoginForm
+    context = {
+        'form': form
+    }
+    return render(request, 'auth/login.html', context)
+
+def registration_user(request):
+    if request.method =='POST':
+        form = RegistrationForm(data=request.POST)
+        if form.is_valid():
+            login(request, form.save())
+            if request.GET.get('next'):
+                return redirect(request.GET.get('next'))
+            return redirect('main')
+    else:
+        form = RegistrationForm
+    context = {
+        'form': form
+    }
+    return render(request, 'auth/registration.html', context)
+
+def logout_user(request):
+    logout(request)
+    return redirect('main')

@@ -4,7 +4,9 @@
     <div class="container">
         <h1>Сорта пиломатериалов</h1>
         <div class="page-links">
+            {% if perms.catalog_app.add_gradedefinition %}
             <a href="{% url 'grade_create' %}">Добавить сорт</a>
+            {% endif %}
         </div>
         <ul>
             {% for grade in grade_list %}
@@ -20,12 +22,20 @@
                 <span>Коэффициент: {{ grade.price_coefficient }}</span>
                 <span class="item-actions">
                     <a href="{% url 'grade_detail' grade.pk %}">Подробнее</a>
+                    {% if perms.catalog_app.change_gradedefinition %}
                     <a href="{% url 'grade_update' grade.pk %}">Редактировать</a>
+                    {% endif %}
+                    {% if perms.catalog_app.delete_gradedefinition %}
                     <a href="{% url 'grade_delete' grade.pk %}">Удалить</a>
+                    {% endif %}
                 </span>
             </li>
             {% empty %}
-            <li>Сорта пока не добавлены. <a href="{% url 'grade_create' %}">Добавить первый сорт</a></li>
+            <li>Сорта пока не добавлены.
+            {% if perms.catalog_app.add_gradedefinition %}
+            <a href="{% url 'grade_create' %}">Добавить первый сорт</a>
+            {% endif %}
+            </li>
             {% endfor %}
         </ul>
     </div>

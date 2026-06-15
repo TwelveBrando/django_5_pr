@@ -4,7 +4,9 @@
     <div class="container">
         <h1>Стандартные размеры</h1>
         <div class="page-links">
+            {% if perms.catalog_app.add_lumberstandartsize %}
             <a href="{% url 'size_create' %}">Добавить размер</a>
+            {% endif %}
         </div>
         <ul>
             {% for size in size_list %}
@@ -14,12 +16,20 @@
                 {% if size.is_beam %}(брус){% endif %}
                 <span class="item-actions">
                     <a href="{% url 'size_detail' size.pk %}">Подробнее</a>
+                    {% if perms.catalog_app.change_lumberstandartsize %}
                     <a href="{% url 'size_update' size.pk %}">Редактировать</a>
+                    {% endif %}
+                    {% if perms.catalog_app.delete_lumberstandartsize %}
                     <a href="{% url 'size_delete' size.pk %}">Удалить</a>
+                    {% endif %}
                 </span>
             </li>
             {% empty %}
-            <li>Размеры пока не добавлены. <a href="{% url 'size_create' %}">Добавить первый размер</a></li>
+            <li>Размеры пока не добавлены.
+            {% if perms.catalog_app.add_lumberstandartsize %}
+            <a href="{% url 'size_create' %}">Добавить первый размер</a>
+            {% endif %}
+            </li>
             {% endfor %}
         </ul>
     </div>

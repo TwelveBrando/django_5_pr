@@ -4,7 +4,9 @@
 <div class="container">
         <h1>Поставщики</h1>
         <div class="page-links">
+            {% if perms.catalog_app.add_provider %}
             <a href="{% url 'provider_create' %}">Добавить поставщика</a>
+            {% endif %}
         </div>
         <ul>
             {% for provider in provider_list %}
@@ -20,12 +22,20 @@
                 <span>Рейтинг: {{ provider.rating }}</span>
                 <span class="item-actions">
                     <a href="{% url 'provider_detail' provider.pk %}">Подробнее</a>
+                    {% if perms.catalog_app.change_provider %}
                     <a href="{% url 'provider_update' provider.pk %}">Редактировать</a>
+                    {% endif %}
+                    {% if perms.catalog_app.delete_provider %}
                     <a href="{% url 'provider_delete' provider.pk %}">Удалить</a>
+                    {% endif %}
                 </span>
             </li>
             {% empty %}
-            <li>Поставщики пока не добавлены. <a href="{% url 'provider_create' %}">Добавить первого поставщика</a></li>
+            <li>Поставщики пока не добавлены.
+            {% if perms.catalog_app.add_provider %}
+            <a href="{% url 'provider_create' %}">Добавить первого поставщика</a>
+            {% endif %}
+            </li>
             {% endfor %}
         </ul>
 </div>
