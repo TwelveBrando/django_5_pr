@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Мои заказы</h1>
+    {% if orders %}
+    <div class="row g-3">
+        {% for order in orders %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Заказ №{{ order.pk }}</h5>
+                    <p class="card-text mb-1"><strong>Дата:</strong> {{ order.date_create|date:"d.m.Y H:i" }}</p>
+                    <p class="card-text mb-1"><strong>Аккаунт:</strong> {{ order.user.username }}</p>
+                    <p class="card-text mb-1">
+                        <strong>Покупатель:</strong>
+                        {{ order.buyer_firstname }} {{ order.buyer_name }} {{ order.buyer_surname|default:'' }}
+                    </p>
+                    <p class="card-text mb-1"><strong>Адрес:</strong> {{ order.delivery_address }}</p>
+                    <p class="card-text mb-1"><strong>Доставка:</strong> {{ order.get_delivery_type_display }}</p>
+                    <p class="card-text mb-2"><strong>Сумма:</strong> {{ order.price }} руб.</p>
+                    {% if order.comment %}
+                    <p class="card-text mb-2"><strong>Комментарий:</strong> {{ order.comment }}</p>
+                    {% endif %}
+                    <h6 class="mt-auto">Позиции:</h6>
+                    <ul class="small mb-0">
+                        {% for pos in order.pos_order_set.all %}
+                        <li>
+                            {{ pos.product_batch.product.name }} —
+                            {{ pos.count }} шт.
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>У вас пока нет заказов.</p>
+    {% endif %}
+    <div class="mt-4">
+        <a href="{% url 'products' %}" class="btn btn-outline-success">К каталогу</a>
+        <a href="{% url 'basket_detail' %}" class="btn btn-outline-primary">В корзину</a>
+    </div>
+</div>
+{% endblock content %}

@@ -6,10 +6,39 @@
         <p>{{ product.description }}</p>
         <p>Единица измерения: {{ product.get_unit_display }}</p>
         <p>Доступность: {% if product.is_active %}Да{% else %}Нет{% endif %}</p>
+        {% if product.category %}
         <p>Категория: <a href="{% url 'category_detail' product.category.pk %}">{{ product.category }}</a></p>
         {% if product.category.photo %}
         <img class="detail-photo" src="{{ product.category.photo.url }}" alt="{{ product.name }}">
         {% endif %}
+        {% endif %}
+
+        <h2>Доступные партии</h2>
+        {% for batch in product.productbatch_set.all %}
+            {% if batch.quantity > 0 %}
+            <div class="batch-item mb-3">
+                <p>
+                    <strong>Размер:</strong> {{ batch.size.name_repr }} |
+                    <strong>Сорт:</strong> {{ batch.grade.grade_name }} |
+                    <strong>Длина:</strong> {{ batch.lenght }} мм |
+                    <strong>Цена:</strong> {{ batch.price_per_unit }} руб. |
+                    <strong>В наличии:</strong> {{ batch.quantity }} шт.
+                </p>
+                {% if user.is_authenticated %}
+               <form method="post" action="{% url 'basket_add' batch.pk %}">
+                    {% csrf_token %}
+                    {{ form_basket }}
+                    <button type="submit" class="btn btn-success btn-sm">Добавить в корзину</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login_page' %}?next={{ request.path }}">Войдите, чтобы добавить в корзину</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% empty %}
+        <p>Нет доступных партий для заказа.</p>
+        {% endfor %}
+
         <div class="actions">
             {% if perms.catalog_app.change_product %}
             <a href="{% url 'product_update' product.pk %}">Редактировать</a>
@@ -21,5 +50,4 @@
         <p><a class="back-link" href="{% url 'all_products' %}">Вернуться к списку товаров</a></p>
         <p><a class="back-link" href="{% url 'products' %}">Вернуться к каталогу</a></p>
     </div>
-
 {% endblock content %}

@@ -7,6 +7,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required, permission_required
 from django.utils.decorators import method_decorator
 from django.shortcuts import redirect
+from basket.forms import *
 
 
 # Create your views here.
@@ -81,6 +82,11 @@ class ProductDetailView(DetailView):
     template_name = 'product/product_detail.html'
     context_object_name = 'product'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['form_basket'] = BasketAddProductForm()
+        return context
+    
 @method_decorator(permission_required('catalog_app.add_product'), name='dispatch')
 class ProductCreateView(CreateView):
     model = Product

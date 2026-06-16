@@ -183,3 +183,47 @@ class AdditionalInformation(models.Model):
     class Meta:
         verbose_name = 'Позиция заказа'
         verbose_name_plural = 'Позиции заказа'
+
+class Order(models.Model):
+    SHOP = "SH"
+    COURIER = 'CR'
+    PICKUPPOINT = 'PP'
+    TYPE_DELIVERY = [
+        (SHOP, 'Вывоз и магазина'),
+        (COURIER, 'Курьер'),
+        (PICKUPPOINT, 'Пункт выдачи заказов')
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='Пользователь', related_name='orders', null=True, blank=True)
+    buyer_firstname = models.CharField(max_length=MAX_LENGHT, verbose_name='Фамилия покупателя')
+    buyer_name = models.CharField(max_length=MAX_LENGHT, verbose_name='Имя покупателя')
+    buyer_surname = models.CharField(max_length=MAX_LENGHT, blank=True, null=True, verbose_name='Отчество покупателя')
+    comment = models.CharField(max_length=MAX_LENGHT, blank=True, null=True, verbose_name='Комментарий к заказу')
+    delivery_address = models.CharField(max_length=MAX_LENGHT, verbose_name='Адрес доставки')
+    delivery_type = models.CharField(max_length=2, choices=TYPE_DELIVERY, default=SHOP, verbose_name='Способ доставки')
+    price = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name='Сумма заказа')
+    date_create = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания заказа')
+    date_finish = models.DateTimeField(blank=True, null=True, verbose_name='Дата завершения заказа')
+    product_batches = models.ManyToManyField('ProductBatch', through='Pos_order', verbose_name='Партии товара')
+    
+    def str(self):
+        return f'#{self.pk} - {self.buyer_firstname} {self.buyer_name} ({self.date_create})'
+    class Meta:
+        verbose_name = 'Заказ'
+        verbose_name_plural = 'Заказы'
+
+class Pos_order(models.Model):
+    product_batch = models.ForeignKey(ProductBatch, on_delete=models.PROTECT, verbose_name='Партия товара')
+    order = models.ForeignKey(Order, on_delete=models.PROTECT, verbose_name='Заказ')
+    count = models.PositiveIntegerField(default=1, verbose_name='Количество')
+    discount = models.PositiveIntegerField(default=0, verbose_name='Скидка на позицию')
+
+    def str(self):
+        return (
+            f'{self.order.pk} {self.product_batch.product.name} '
+            f'({self.order.buyer_firstname} {self.order.buyer_name})'
+        )
+    
+    class Meta:
+        verbose_name = 'Позиция заказа'
+        verbose_name_plural = 'Позиции заказов'

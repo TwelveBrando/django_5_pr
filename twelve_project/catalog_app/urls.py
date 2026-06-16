@@ -6,7 +6,6 @@ urlpatterns = [
     path('contacts/', contacts, name='contacts'),
     path('how_find/', how_find, name='now_find'),
     path('products/', ProductCatalogView.as_view(), name='products'),
-    path('basket/', basket, name='basket'),
     path('main/', main, name='main'),
 
     path('categories/', CategoryListView.as_view(), name='categories'),
@@ -42,4 +41,6 @@ urlpatterns = [
     path('login/', login_user, name='login_page'),
     path('registration/', registration_user, name='registration_page'),
     path('logout/', logout_user, name='logout_page'),
+
+    path('basket/', include('basket.urls'))
 ]

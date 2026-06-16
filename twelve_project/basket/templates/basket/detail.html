@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1>Корзина</h1>
+
+    {% if basket|length > 0 %}
+    <table class="table table-bordered my-2">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Партия</th>
+                <th>Количество</th>
+                <th>Цена за ед.</th>
+                <th>Сумма</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in basket %}
+            {% with batch=item.product_batch %}
+            <tr>
+                <td>
+                    <a href="{% url 'product_detail' batch.product.pk %}">{{ batch.product.name }}</a>
+                </td>
+                <td>
+                    {{ batch.size.name_repr }},
+                    {{ batch.grade.grade_name }},
+                    {{ batch.lenght }} мм
+                </td>
+                <td>{{ item.count }} шт.</td>
+                <td>{{ item.price }} руб.</td>
+                <td>{{ item.total_price }} руб.</td>
+                <td>
+                    <a href="{% url 'basket_remove' batch.pk %}">Убрать из корзины</a>
+                </td>
+            </tr>
+            {% endwith %}
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Всего:</strong></td>
+                <td>{{ basket|length }} шт.</td>
+                <td colspan="2"><strong>{{ basket.get_total_price }} руб.</strong></td>
+                <td>
+                    <a href="{% url 'basket_clear' %}" class="btn btn-danger btn-sm">Очистить корзину</a>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="{% url 'products' %}" class="btn btn-outline-success">Назад к каталогу</a>
+    <a href="{% url 'order_open' %}" class="btn btn-outline-primary">Купить</a>
+    {% else %}
+    <p>Ваша корзина пуста.</p>
+    <a href="{% url 'products' %}" class="btn btn-outline-success">Перейти к товарам</a>
+    {% endif %}
+</div>
+{% endblock content %}
